@@ -12,6 +12,15 @@ export interface NewsItem {
 
 export const newsData: NewsItem[] = [
   {
+    id: 54,
+    title: "예이린 사회적협동조합, ‘2026 플로비 마켓’ 성료… 경계선지능 아동 성장 지원",
+    date: "2026.12.02",
+    category: "press",
+    media: "E동아",
+    url: "https://edu.donga.com/news/articleView.html?idxno=114213",
+    thumbnail: "https://cdn.edu.donga.com/news/photo/202612/114213_178883_1621.jpg",
+  },
+  {
     id: 53,
     title: "예이린 사회적협동조합, 아동 파견전문가 40시간 교육 마무리",
     date: "2026.11.18",
