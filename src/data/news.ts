@@ -12,6 +12,24 @@ export interface NewsItem {
 
 export const newsData: NewsItem[] = [
   {
+    id: 56,
+    title: "예이린 ‘희망나눔인상’ AX 기술·교육 부문 수상",
+    date: "2026.12.13",
+    category: "press",
+    media: "부산일보",
+    url: "https://n.news.naver.com/article/082/0001411559",
+    thumbnail: "https://imgnews.pstatic.net/image/082/2026/12/13/0001411559_001_20261213152817481.jpg?type=w800",
+  },
+  {
+    id: 55,
+    title: "AI로 돌봄 사각지대 해소…KT 희망나눔인상 시상",
+    date: "2026.12.10",
+    category: "press",
+    media: "파이낸셜뉴스",
+    url: "https://www.fnnews.com/news/202612101528309743",
+    thumbnail: "https://image.fnnews.com/resource/media/image/2026/12/10/202612101530400031_e.jpg",
+  },
+  {
     id: 54,
     title: "예이린 사회적협동조합, ‘2026 플로비 마켓’ 성료… 경계선지능 아동 성장 지원",
     date: "2026.12.02",
