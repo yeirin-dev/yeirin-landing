@@ -1,14 +1,23 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 
 const STORAGE_KEY = "popup-ad-dismissed";
 
+type PopupPage = {
+  src: string;
+  width: number;
+  height: number;
+};
+
 type PopupItem = {
   tab: string;
-  imageSrc: string;
+  imageSrc: string; // 첫 장 (포스터 1장짜리는 이것만)
   imageAlt: string;
+  imageWidth?: number; // 이미지 원본 크기 (기본 794×1123 포스터). 긴 이미지는 팝업 안에서 세로 스크롤
+  imageHeight?: number;
+  morePages?: PopupPage[]; // 2장 이상이면 좌우로 넘겨 보기
   linkHref?: string;
   startDate?: string; // 이 날부터 노출 (YYYY-MM-DD, KST, 당일 포함)
   endDate?: string; // 이 날까지 노출 (YYYY-MM-DD, KST, 당일 포함)
@@ -17,14 +26,15 @@ type PopupItem = {
 
 const POPUPS: PopupItem[] = [
   {
-    tab: "11월 플로비 마켓",
-    imageSrc: "/popup-november.png",
-    imageAlt: "2026 플로비 마켓 초대 포스터",
-    linkHref:
-      "https://docs.google.com/forms/d/e/1FAIpQLSdDokWaZ7FU-qD0mWEWZVWCC42KdBE2UG7pmA70DiUDe-X9Mg/viewform",
-    startDate: "2026-11-03",
-    endDate: "2026-11-21",
-    applyUntil: "2026-11-20",
+    tab: "2027 파견전문가 채용",
+    imageSrc: "/popup-recruit-2027-1.png",
+    imageAlt: "2027 플로비 스쿨 파견전문가 채용 공고",
+    imageWidth: 1240,
+    imageHeight: 5642,
+    morePages: [{ src: "/popup-recruit-2027-2.png", width: 1240, height: 4531 }],
+    linkHref: "https://hr.yeirin.com",
+    endDate: "2027-01-08",
+    applyUntil: "2027-01-08",
   },
 ];
 
@@ -36,6 +46,26 @@ export default function PopupAd() {
   const [visible, setVisible] = useState(false);
   const [activeTab, setActiveTab] = useState(0);
   const [popups, setPopups] = useState<PopupItem[]>([]);
+  const [page, setPage] = useState(0);
+  const sliderRef = useRef<HTMLDivElement>(null);
+
+  // 탭을 바꾸면 첫 장으로
+  useEffect(() => {
+    setPage(0);
+    sliderRef.current?.scrollTo({ left: 0 });
+  }, [activeTab]);
+
+  const goToPage = (index: number) => {
+    const el = sliderRef.current;
+    if (!el) return;
+    el.scrollTo({ left: el.clientWidth * index, behavior: "smooth" });
+  };
+
+  const handleSlide = () => {
+    const el = sliderRef.current;
+    if (!el) return;
+    setPage(Math.round(el.scrollLeft / el.clientWidth));
+  };
 
   useEffect(() => {
     const today = todayKST();
@@ -75,6 +105,14 @@ export default function PopupAd() {
     current.linkHref && (!current.applyUntil || today <= current.applyUntil)
       ? current.linkHref
       : undefined;
+  const pages: PopupPage[] = [
+    {
+      src: current.imageSrc,
+      width: current.imageWidth ?? 794,
+      height: current.imageHeight ?? 1123,
+    },
+    ...(current.morePages ?? []),
+  ];
 
   return (
     <div
@@ -98,34 +136,69 @@ export default function PopupAd() {
             ))}
           </div>
         )}
-        {href ? (
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block overflow-auto max-h-[75vh]"
+        <div className="relative">
+          <div
+            ref={sliderRef}
+            onScroll={handleSlide}
+            className="flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            <Image
-              src={current.imageSrc}
-              alt={current.imageAlt}
-              width={794}
-              height={1123}
-              className="w-full h-auto"
-              priority
-            />
-          </a>
-        ) : (
-          <div className="block overflow-auto max-h-[75vh]">
-            <Image
-              src={current.imageSrc}
-              alt={current.imageAlt}
-              width={794}
-              height={1123}
-              className="w-full h-auto"
-              priority
-            />
+            {pages.map((p, index) => {
+              const img = (
+                <Image
+                  src={p.src}
+                  alt={`${current.imageAlt}${pages.length > 1 ? ` (${index + 1}/${pages.length})` : ""}`}
+                  width={p.width}
+                  height={p.height}
+                  className="w-full h-auto"
+                  priority={index === 0}
+                />
+              );
+              return href ? (
+                <a
+                  key={p.src}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block w-full shrink-0 snap-start overflow-y-auto max-h-[75vh]"
+                >
+                  {img}
+                </a>
+              ) : (
+                <div
+                  key={p.src}
+                  className="block w-full shrink-0 snap-start overflow-y-auto max-h-[75vh]"
+                >
+                  {img}
+                </div>
+              );
+            })}
           </div>
-        )}
+          {pages.length > 1 && (
+            <>
+              {page > 0 && (
+                <button
+                  onClick={() => goToPage(page - 1)}
+                  aria-label="이전 장"
+                  className="absolute left-2 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-black/40 text-xl text-white hover:bg-black/60"
+                >
+                  ‹
+                </button>
+              )}
+              {page < pages.length - 1 && (
+                <button
+                  onClick={() => goToPage(page + 1)}
+                  aria-label="다음 장"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-black/40 text-xl text-white hover:bg-black/60"
+                >
+                  ›
+                </button>
+              )}
+              <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/50 px-3 py-1 text-xs font-semibold text-white">
+                {page + 1} / {pages.length}
+              </div>
+            </>
+          )}
+        </div>
         <div className="flex border-t border-gray-200">
           <button
             onClick={handleDismissToday}
