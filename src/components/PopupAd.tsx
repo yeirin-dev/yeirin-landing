@@ -36,16 +36,6 @@ const POPUPS: PopupItem[] = [
     endDate: "2027-01-08",
     applyUntil: "2027-01-08",
   },
-  {
-    tab: "11월 플로비 마켓",
-    imageSrc: "/popup-november.png",
-    imageAlt: "2026 플로비 마켓 초대 포스터",
-    linkHref:
-      "https://docs.google.com/forms/d/e/1FAIpQLSdDokWaZ7FU-qD0mWEWZVWCC42KdBE2UG7pmA70DiUDe-X9Mg/viewform",
-    startDate: "2026-11-03",
-    endDate: "2026-11-21",
-    applyUntil: "2026-11-20",
-  },
 ];
 
 // 한국 시간 기준 오늘 날짜 (YYYY-MM-DD)
