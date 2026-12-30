@@ -10,6 +10,7 @@ const navItems = [
   { name: "협력 기관", href: "/partners" },
   { name: "사업 안내", href: "/activities" },
   { name: "소식", href: "/news" },
+  { name: "정보공개", href: "/disclosure" },
 ];
 
 export default function Header() {
