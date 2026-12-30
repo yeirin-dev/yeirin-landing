@@ -83,8 +83,8 @@ function DonationDetail({ item }: { item: DonationReport }) {
             </tr>
           </thead>
           <tbody>
-            {item.usages.map((usage) => (
-              <tr key={usage.project} className="border-b border-gray-100">
+            {item.usages.map((usage, index) => (
+              <tr key={`${index}-${usage.project}`} className="border-b border-gray-100">
                 <td className={tdClass}>{usage.project}</td>
                 <td className={tdClass}>{usage.target}</td>
                 <td className={`${tdClass} ${amountClass}`}>{won(usage.amount)}</td>
