@@ -13,12 +13,12 @@ export interface NewsItem {
 export const newsData: NewsItem[] = [
   {
     id: 57,
-    title: "부산시, 경계선지능아동 조기발견부터 통합지원까지…6개 기관 협력",
+    title: "부산시, 경계선지능아동 통합지원체계 구축…6개 기관 맞손 원스톱 지원",
     date: "2026.12.17",
     category: "press",
-    media: "국제뉴스",
-    url: "https://www.gukjenews.com/news/articleView.html?idxno=3784611",
-    thumbnail: "https://cdn.gukjenews.com/news/photo/202612/3784611_3972071_5351.jpg",
+    media: "뉴스핌",
+    url: "https://www.newspim.com/news/view/20261217000143",
+    thumbnail: "https://img.newspim.com/news/2026/12/17/2612170839446200_t1.jpg",
   },
   {
     id: 56,
